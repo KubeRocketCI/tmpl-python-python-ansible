@@ -1,38 +1,50 @@
-Role Name
-=========
+# tmpl-python-ansible
 
-A brief description of the role goes here.
+KubeRocketCI template for an Ansible role.
 
-Requirements
-------------
+It is a minimal role that prints a configurable greeting. Replace the task with your own and rename the role.
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+## Stack
 
-Role Variables
---------------
+| Component    | Version                                |
+| ------------ | -------------------------------------- |
+| ansible-core | 2.16 or newer (`min_ansible_version`)  |
+| Lint         | `ansible-lint`, profile `production`   |
+| Test         | `tests/test.yml` run against localhost |
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+## Layout
 
-Dependencies
-------------
+```
+defaults/main.yml   variables users can override (hello_message)
+vars/main.yml       internal variables
+tasks/main.yml      role tasks
+handlers/main.yml   handlers
+meta/main.yml       Galaxy metadata (role name, namespace, platforms)
+tests/              inventory and a test playbook
+```
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+## Use the role
 
-Example Playbook
-----------------
+```yaml
+- hosts: all
+  roles:
+    - role: hello
+      vars:
+        hello_message: Hello from my playbook
+```
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+## Check locally
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+```bash
+pip install ansible-core ansible-lint
+mkdir -p /tmp/roles && ln -s "$PWD" /tmp/roles/hello
+export ANSIBLE_ROLES_PATH=/tmp/roles
+ansible-lint
+ansible-playbook -i tests/inventory tests/test.yml
+```
 
-License
--------
+When you rename the role, update `role_name` in `meta/main.yml` and the role name in `tests/test.yml`.
 
-BSD
+## License
 
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+Apache License 2.0, see [LICENSE](LICENSE).

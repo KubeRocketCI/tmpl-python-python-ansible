@@ -1,2 +1,4 @@
 ---
-# tasks file for kuberocketci
+- name: Print the greeting
+  ansible.builtin.debug:
+    msg: "{{ hello_message }}"

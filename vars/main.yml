@@ -1,2 +1,2 @@
 ---
-# vars file for kuberocketci
+# vars file for the hello role. Put values here that should not be overridden.

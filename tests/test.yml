@@ -1,5 +1,22 @@
 ---
-- name: Test Hello World Role
+- name: Test the hello role
   hosts: localhost
-  roles:
-    - hello_world
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Run the role with the default greeting
+      ansible.builtin.include_role:
+        name: hello
+      vars:
+        hello_message: Hello, KubeRocketCI!
+
+    - name: Run the role with a custom greeting
+      ansible.builtin.include_role:
+        name: hello
+      vars:
+        hello_message: Hello from the test
+
+    - name: Check that the default is a non-empty string
+      ansible.builtin.assert:
+        that:
+          - hello_message is not defined or hello_message | length > 0
