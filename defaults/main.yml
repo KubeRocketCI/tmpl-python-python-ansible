@@ -1,0 +1,3 @@
+---
+# Greeting printed by the role. Override it in the playbook or inventory.
+hello_message: Hello, KubeRocketCI!

@@ -1,0 +1,21 @@
+---
+galaxy_info:
+  role_name: hello
+  namespace: kuberocketci
+  author: KubeRocketCI
+  description: Template Ansible role that prints a configurable greeting
+  company: KubeRocketCI
+  license: Apache-2.0
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+    - name: EL
+      versions:
+        - "9"
+  galaxy_tags:
+    - template
+    - kuberocketci
+
+dependencies: []
